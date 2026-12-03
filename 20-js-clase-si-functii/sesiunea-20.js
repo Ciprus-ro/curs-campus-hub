@@ -31,6 +31,61 @@
 
 console.log("--- Exercițiul 1 ---");
 
+class Eveniment {
+  constructor(nume, locuri, pret, data) {
+    this.nume = nume;
+    this.locuri = locuri;
+    this.pret = pret;
+    this.data = data; // tema de acasă
+  }
+
+  // Exercițiul 3
+  afiseaza() {
+    console.log(this.nume + ": " + this.locuri + " locuri");
+  }
+
+  // Exercițiul 4
+  rezerva() {
+    this.locuri = this.locuri - 1;
+  }
+
+  // Exercițiul 5
+  incearcaRezervare() {
+    if (this.locuri > 0) {
+      this.locuri = this.locuri - 1;
+      console.log("Rezervat: " + this.nume);
+    } else {
+      console.log("Plin: " + this.nume);
+    }
+  }
+
+  // Exercițiul 6
+  total(cantitate) {
+    return this.pret * cantitate;
+  }
+
+  // Tema de acasă
+  raport() {
+    let stare;
+    if (this.locuri === 0) {
+      stare = "Plin";
+    } else if (this.locuri <= 5) {
+      stare = "Ultimele locuri";
+    } else {
+      stare = "Locuri libere";
+    }
+    console.log(`${this.nume}, ${this.data.toLocaleDateString("ro-RO")}: ${stare}`);
+    for (let i = 1; i <= 3; i++) {
+      console.log(`Bilete: ${i}, total: ${i * this.pret}`);
+    }
+  }
+}
+
+const hack = new Eveniment("Hackathon", 20, 90);
+console.log("Eveniment: " + hack.nume);
+console.log("Locuri: " + hack.locuri);
+console.log("Preț: " + hack.pret);
+
 
 /* ===== Exercițiul 2 · SINGUR · 3 min · Clasa Resursa =====
    CE FACI: Campus Hub are și resurse (articole, pdf-uri). Scrie singur o clasă pentru ele.
@@ -49,6 +104,18 @@ console.log("--- Exercițiul 1 ---");
      constructor, iar ghid2.tip arată undefined. */
 
 console.log("--- Exercițiul 2 ---");
+
+class Resursa {
+  constructor(titlu, tip) {
+    this.titlu = titlu;
+    this.tip = tip;
+  }
+}
+
+const ghid2 = new Resursa("Ghid CSS", "articol");
+const cheatSheet2 = new Resursa("Cheat sheet Git", "pdf");
+console.log(ghid2.titlu + ": " + ghid2.tip);
+console.log(cheatSheet2.titlu + ": " + cheatSheet2.tip);
 
 
 /* ===== Exercițiul 3 · GHIDAT · 5 min · Prima funcție din clasă: afiseaza() =====
@@ -69,6 +136,10 @@ console.log("--- Exercițiul 2 ---");
 
 console.log("--- Exercițiul 3 ---");
 
+// afiseaza() e scrisă în clasa Eveniment, la Exercițiul 1.
+const workshop3 = new Eveniment("Workshop CSS", 30, 40);
+workshop3.afiseaza();
+
 
 /* ===== Exercițiul 4 · SINGUR · 1 min · Funcția rezerva() =====
    CE FACI: Adaugă a doua funcție în clasă, cea care scade un loc.
@@ -86,6 +157,12 @@ console.log("--- Exercițiul 3 ---");
      locuri în afara clasei și dă eroare. */
 
 console.log("--- Exercițiul 4 ---");
+
+// rezerva() e scrisă în clasa Eveniment, la Exercițiul 1.
+const meetup4 = new Eveniment("Meetup", 35, 0);
+meetup4.rezerva();
+meetup4.rezerva();
+meetup4.afiseaza();
 
 
 /* ===== Exercițiul 5 · SINGUR · 3 min · Funcția incearcaRezervare() =====
@@ -107,6 +184,11 @@ console.log("--- Exercițiul 4 ---");
 
 console.log("--- Exercițiul 5 ---");
 
+// incearcaRezervare() e scrisă în clasa Eveniment, la Exercițiul 1.
+const gala5 = new Eveniment("Gala", 1, 120);
+gala5.incearcaRezervare();
+gala5.incearcaRezervare();
+
 
 /* ===== Exercițiul 6 · GHIDAT · 5 min · Funcție cu parametru și return: total() =====
    CE FACI: O funcție din clasă poate primi o valoare și poate întoarce un rezultat, ca
@@ -125,6 +207,10 @@ console.log("--- Exercițiul 5 ---");
      Output arată Total 3 bilete: undefined. */
 
 console.log("--- Exercițiul 6 ---");
+
+// total(cantitate) e scrisă în clasa Eveniment, la Exercițiul 1.
+const concert6 = new Eveniment("Concert", 100, 50);
+console.log("Total 3 bilete: " + concert6.total(3));
 
 
 /* ===== Exercițiul 7 · GHIDAT · 4 min · Data Hackathonului, cu new Date() =====
@@ -158,6 +244,13 @@ console.log("--- Exercițiul 6 ---");
 
 console.log("--- Exercițiul 7 ---");
 
+const hack7 = new Date(2026, 11, 5, 10, 0);
+console.log("Anul: " + hack7.getFullYear());
+console.log("Luna: " + (hack7.getMonth() + 1));
+console.log("Ziua: " + hack7.getDate());
+console.log("Ora: " + hack7.getHours());
+console.log("Data: " + hack7.toLocaleDateString("ro-RO"));
+
 
 /* ===== Exercițiul 8 · SINGUR · 1 min · Ora de start de la server =====
    CE FACI: Serverul Campus Hub trimite startul Workshop-ului ca număr de secunde. Îl faci
@@ -182,6 +275,9 @@ console.log("--- Exercițiul 7 ---");
 console.log("--- Exercițiul 8 ---");
 const startSec8 = 1796457600;
 
+const start8 = new Date(startSec8 * 1000);
+console.log("Start: " + start8.toLocaleTimeString("ro-RO"));
+
 
 /* ===== Exercițiul 9 · SINGUR · 1 min · Rezervări până cu 2 zile înainte =====
    CE FACI: Rezervările pentru Hackathon se închid cu două zile înainte de eveniment.
@@ -204,6 +300,10 @@ const startSec8 = 1796457600;
      meargă înapoi. */
 
 console.log("--- Exercițiul 9 ---");
+
+const inchidere9 = new Date(2026, 11, 5);
+inchidere9.setDate(inchidere9.getDate() - 2);
+console.log("Rezervări până pe: " + inchidere9.toLocaleDateString("ro-RO"));
 
 
 /* ===== Exercițiul 10 · GHIDAT · 4 min · Numele evenimentului, curățat =====
@@ -235,6 +335,13 @@ console.log("--- Exercițiul 9 ---");
 console.log("--- Exercițiul 10 ---");
 const scris10 = "  Workshop CSS  ";
 
+const curat10 = scris10.trim();
+console.log(curat10);
+console.log(curat10.toUpperCase());
+console.log(curat10.toLowerCase());
+console.log(curat10.includes("CSS"));
+console.log(curat10.slice(0, 8));
+
 
 /* ===== Exercițiul 11 · GHIDAT · 3 min · Căutarea în lista de evenimente =====
    CE FACI: Utilizatorul caută un eveniment în Campus Hub. Afișezi doar numele care conțin
@@ -262,6 +369,13 @@ console.log("--- Exercițiul 11 ---");
 const nume11 = ["Hackathon", "Workshop CSS", "Meetup", "Workshop JS"];
 const scris11 = "  WorkShop ";
 
+const cautare11 = scris11.trim().toLowerCase();
+nume11.forEach((nume) => {
+  if (nume.toLowerCase().includes(cautare11)) {
+    console.log(nume);
+  }
+});
+
 
 /* ===== Exercițiul 12 · GHIDAT · 4 min · Cardul evenimentului, cu template literal =====
    CE FACI: Construiești fraza de pe cardul unui eveniment în două feluri: cu +, apoi cu
@@ -288,6 +402,13 @@ const scris11 = "  WorkShop ";
 
 console.log("--- Exercițiul 12 ---");
 
+const nume12 = "Hackathon";
+const locuri12 = 20;
+const pret12 = 90;
+console.log(nume12 + ": " + locuri12 + " locuri, " + pret12 + " lei");
+console.log(`${nume12}: ${locuri12} locuri, ${pret12} lei`);
+console.log(`Total 2 bilete: ${pret12 * 2} lei`);
+
 
 /* ===== Exercițiul 13 · SINGUR · 1 min · Cardul cu dată =====
    CE FACI: Aduni nume curățat, dată și template literal într-o singură frază pentru card.
@@ -309,6 +430,10 @@ console.log("--- Exercițiul 12 ---");
 console.log("--- Exercițiul 13 ---");
 const scris13 = "  Hackathon  ";
 const start13 = new Date(2026, 11, 5);
+
+const nume13 = scris13.trim();
+const data13 = start13.toLocaleDateString("ro-RO");
+console.log(`${nume13} se ține pe ${data13}`);
 
 
 /* ===== TEMĂ DE ACASĂ · Raportul evenimentului, ca funcție din clasă =====
@@ -359,3 +484,29 @@ const start13 = new Date(2026, 11, 5);
      în funcție, datele obiectului se citesc mereu cu this. În cautare.js, alege un nume nou
      pentru variabilă (campCautare): camp există deja în scripturile paginii. Și uiți
      toLowerCase() la titlu: „Workshop CSS” nu conține „work” cu W mare. */
+
+console.log("--- Tema de acasă ---");
+// constructor(..., data) și raport() sunt scrise în clasa Eveniment, la Exercițiul 1.
+const evenimenteTema = [
+  new Eveniment("Hackathon", 20, 90, new Date(2026, 11, 5)),
+  new Eveniment("Concert", 0, 35, new Date(2026, 11, 12)),
+];
+evenimenteTema.forEach((eveniment) => {
+  eveniment.raport();
+});
+
+// În evenimente.html, sub antet:
+// <input id="cauta" placeholder="Caută eveniment">
+// și la finalul paginii, după celelalte scripturi:
+// <script src="js/cautare.js"></script>
+//
+// În js/cautare.js:
+// const campCautare = document.querySelector("#cauta");
+// campCautare.addEventListener("input", () => {
+//   const text = campCautare.value.trim().toLowerCase();
+//   document.querySelectorAll("h3").forEach((titlu) => {
+//     if (titlu.textContent.toLowerCase().includes(text)) {
+//       console.log(titlu.textContent);
+//     }
+//   });
+// });
